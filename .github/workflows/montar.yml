@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '21'}
       - uses: gradle/actions/setup-gradle@v4
-        with: {gradle-version: '9.1.0'}
+        with: {gradle-version: '9.3.1'}
       - run: unzip -o bolha.zip && gradle assembleDebug
       - run: gh release create v$GITHUB_RUN_NUMBER app/build/outputs/apk/debug/app-debug.apk -t BolhaF -n APK
         env:
