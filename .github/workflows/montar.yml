@@ -11,7 +11,7 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.9'}
-      - run: unzip -o bolha.zip && gradle -p bolha assembleDebug
-      - run: gh release create v$GITHUB_RUN_NUMBER bolha/app/build/outputs/apk/debug/app-debug.apk -t BolhaF -n APK
+      - run: unzip -o bolha.zip && gradle -p bolha-da-aura assembleDebug
+      - run: gh release create v$GITHUB_RUN_NUMBER bolha-da-aura/app/build/outputs/apk/debug/app-debug.apk -t BolhaF -n APK
         env:
           GH_TOKEN: ${{ github.token }}
